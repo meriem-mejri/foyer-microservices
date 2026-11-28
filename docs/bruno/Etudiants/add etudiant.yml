@@ -1,0 +1,24 @@
+info:
+  name: add etudiant
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8081/etudiants
+  body:
+    type: json
+    data: |-
+      {
+        "nomEtudiant": "Test",
+        "prenomEtudiant": "Amine",
+        "cinEtudiant": 12345678,
+        "dateNaissance": "2003-05-14"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

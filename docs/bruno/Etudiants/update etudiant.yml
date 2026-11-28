@@ -1,0 +1,25 @@
+info:
+  name: update etudiant
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: http://localhost:8081/api/etudiants/update
+  body:
+    type: json
+    data: |-
+      {
+        "idEtudiant": 1,
+        "nomEtudiant": "Test20",
+        "prenomEtudiant": "Amir",
+        "cinEtudiant": 41345678,
+        "dateNaissance": "2004-05-14"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

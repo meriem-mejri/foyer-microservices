@@ -1,0 +1,32 @@
+meta {
+  name: Creer un foyer
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8082/foyers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nomFoyer": "Foyer démo KAN-6",
+    "capaciteFoyer": 100
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("idFoyer", res.getBody().idFoyer);
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().idFoyer).to.be.a("number");
+    expect(res.getBody().nomFoyer).to.equal("Foyer démo KAN-6");
+  });
+}

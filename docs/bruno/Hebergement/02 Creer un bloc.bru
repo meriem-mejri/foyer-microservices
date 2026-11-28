@@ -1,0 +1,33 @@
+meta {
+  name: Creer un bloc
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8082/blocs
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nomBloc": "Bloc démo KAN-6",
+    "capaciteBloc": 30,
+    "idFoyer": {{idFoyer}}
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("idBloc", res.getBody().idBloc);
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().idBloc).to.be.a("number");
+    expect(res.getBody().idFoyer).to.equal(Number(bru.getVar("idFoyer")));
+  });
+}

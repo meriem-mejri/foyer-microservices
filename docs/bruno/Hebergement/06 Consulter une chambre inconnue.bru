@@ -1,0 +1,17 @@
+meta {
+  name: Consulter une chambre inconnue
+  type: http
+  seq: 6
+}
+
+get {
+  url: http://localhost:8082/chambres/9007199254740991
+  body: none
+  auth: none
+}
+
+tests {
+  test("HTTP 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

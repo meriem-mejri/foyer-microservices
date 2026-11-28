@@ -1,0 +1,18 @@
+meta {
+  name: Lister les reservations
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:8083/reservations
+  body: none
+  auth: none
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().some(reservation => reservation.idReservation === Number(bru.getVar("idReservation")))).to.equal(true);
+  });
+}

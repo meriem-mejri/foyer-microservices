@@ -1,0 +1,37 @@
+meta {
+  name: Creer une reservation
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8083/reservations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "idChambre": 1,
+    "anneeUniversitaire": 2026,
+    "idsEtudiants": [
+      1,
+      2
+    ]
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("idReservation", res.getBody().idReservation);
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().idReservation).to.be.a("number");
+    expect(res.getBody().idChambre).to.equal(1);
+    expect(res.getBody().idsEtudiants).to.have.members([1, 2]);
+  });
+}

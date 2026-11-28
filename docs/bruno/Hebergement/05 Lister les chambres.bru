@@ -1,0 +1,18 @@
+meta {
+  name: Lister les chambres
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://localhost:8082/chambres
+  body: none
+  auth: none
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().some(chambre => chambre.idChambre === Number(bru.getVar("idChambre")))).to.equal(true);
+  });
+}

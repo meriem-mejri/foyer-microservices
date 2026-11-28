@@ -1,0 +1,25 @@
+meta {
+  name: Creer une chambre avec un bloc inconnu
+  type: http
+  seq: 8
+}
+
+post {
+  url: http://localhost:8082/chambres
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "numeroChambre": 603,
+    "typeChambre": "DOUBLE",
+    "idBloc": 9007199254740991
+  }
+}
+
+tests {
+  test("HTTP 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

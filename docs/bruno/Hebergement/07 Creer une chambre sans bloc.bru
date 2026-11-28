@@ -1,0 +1,24 @@
+meta {
+  name: Creer une chambre sans bloc
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:8082/chambres
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "numeroChambre": 603,
+    "typeChambre": "DOUBLE"
+  }
+}
+
+tests {
+  test("HTTP 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Creer une chambre
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8082/chambres
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "numeroChambre": 602,
+    "typeChambre": "DOUBLE",
+    "idBloc": {{idBloc}}
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("idChambre", res.getBody().idChambre);
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().idChambre).to.be.a("number");
+    expect(res.getBody().idBloc).to.equal(Number(bru.getVar("idBloc")));
+  });
+}

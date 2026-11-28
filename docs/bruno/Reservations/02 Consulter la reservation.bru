@@ -1,0 +1,20 @@
+meta {
+  name: Consulter la reservation
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8083/reservations/{{idReservation}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().idReservation).to.equal(Number(bru.getVar("idReservation")));
+    expect(res.getBody().anneeUniversitaire).to.equal(2026);
+    expect(res.getBody().idsEtudiants).to.have.members([1, 2]);
+  });
+}

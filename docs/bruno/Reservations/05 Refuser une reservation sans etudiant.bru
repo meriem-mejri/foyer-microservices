@@ -1,0 +1,25 @@
+meta {
+  name: Refuser une reservation sans etudiant
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:8083/reservations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "idChambre": 1,
+    "anneeUniversitaire": 2026,
+    "idsEtudiants": []
+  }
+}
+
+tests {
+  test("HTTP 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

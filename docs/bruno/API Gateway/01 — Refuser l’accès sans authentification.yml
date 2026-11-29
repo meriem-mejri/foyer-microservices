@@ -1,0 +1,15 @@
+info:
+  name: 01 — Refuser l’accès sans authentification
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:8080/etudiants
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

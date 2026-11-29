@@ -34,5 +34,6 @@
         <module>reservation-service</module>
         <module>config-server</module>
         <module>eureka-server</module>
+        <module>api-gateway</module>
     </modules>
 </project>

@@ -1,0 +1,22 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      default-filters:
+        - RemoveRequestHeader=Authorization
+      routes:
+        - id: etudiants
+          uri: lb://etudiant-service
+          predicates:
+            - Path=/etudiants/**,/api/etudiants/**
+        - id: hebergement
+          uri: lb://hebergement-service
+          predicates:
+            - Path=/foyers/**,/blocs/**,/chambres/**
+        - id: reservations
+          uri: lb://reservation-service
+          predicates:
+            - Path=/reservations/**

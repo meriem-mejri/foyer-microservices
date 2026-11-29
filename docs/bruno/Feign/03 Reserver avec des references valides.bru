@@ -1,0 +1,26 @@
+meta {
+  name: Reserver avec des references valides
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8083/reservations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "idChambre": {{idChambreFeign}},
+    "anneeUniversitaire": 2026,
+    "idsEtudiants": [{{idEtudiantFeign}}]
+  }
+}
+
+tests {
+  test("HTTP 201", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().idReservation).to.be.a("number");
+  });
+}

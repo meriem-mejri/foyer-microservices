@@ -1,4 +1,6 @@
 server:
+  error:
+    include-message: always
   port: 8083
 
 spring:
@@ -7,3 +9,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: 2000
+            readTimeout: 5000

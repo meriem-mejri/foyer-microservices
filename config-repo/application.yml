@@ -1,4 +1,6 @@
 eureka:
+  instance:
+    hostname: "${EUREKA_INSTANCE_HOSTNAME:localhost}"
   client:
     service-url:
       defaultZone: "${EUREKA_URL:http://127.0.0.1:8761/eureka/}"

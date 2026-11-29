@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "KAN-12 - Feign",
+  "type": "collection",
+  "ignore": [
+    ".git",
+    "node_modules"
+  ]
+}

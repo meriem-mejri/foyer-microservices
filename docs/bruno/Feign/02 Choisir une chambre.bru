@@ -1,0 +1,25 @@
+meta {
+  name: Choisir une chambre
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8082/chambres
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const chambres = res.getBody();
+  if (res.getStatus() === 200 && Array.isArray(chambres) && chambres.length > 0) {
+    bru.setVar("idChambreFeign", chambres[0].idChambre);
+  }
+}
+
+tests {
+  test("HTTP 200", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array").that.is.not.empty;
+  });
+}

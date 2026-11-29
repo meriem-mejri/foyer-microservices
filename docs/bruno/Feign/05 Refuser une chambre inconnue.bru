@@ -1,0 +1,26 @@
+meta {
+  name: Refuser une chambre inconnue
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:8083/reservations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "idChambre": 9007199254740991,
+    "anneeUniversitaire": 2026,
+    "idsEtudiants": [{{idEtudiantFeign}}]
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().message).to.include("Chambre introuvable");
+  });
+}

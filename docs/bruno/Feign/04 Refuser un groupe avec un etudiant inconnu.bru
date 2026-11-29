@@ -1,0 +1,26 @@
+meta {
+  name: Refuser un groupe avec un etudiant inconnu
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8083/reservations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "idChambre": {{idChambreFeign}},
+    "anneeUniversitaire": 2026,
+    "idsEtudiants": [{{idEtudiantFeign}}, 9007199254740991]
+  }
+}
+
+tests {
+  test("HTTP 422", function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().message).to.include("Étudiant introuvable");
+  });
+}

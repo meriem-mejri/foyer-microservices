@@ -1,0 +1,26 @@
+meta {
+  name: Service etudiant arrete - executer seul
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:8083/reservations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "idChambre": {{idChambreFeign}},
+    "anneeUniversitaire": 2026,
+    "idsEtudiants": [{{idEtudiantFeign}}]
+  }
+}
+
+tests {
+  test("HTTP 503", function () {
+    expect(res.getStatus()).to.equal(503);
+    expect(res.getBody().message).to.include("etudiant-service");
+  });
+}

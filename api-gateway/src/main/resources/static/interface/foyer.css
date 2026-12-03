@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --ink: #172b25;
+  --muted: #50635a;
+  --line: #d8e2da;
+  --green: #17523d;
+  --paper: #f3f6f2;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.container { width: min(1100px, calc(100% - 2.5rem)); margin-inline: auto; }
+.masthead { background: #132f25; color: #fff; }
+.masthead-inner { min-height: 76px; display: flex; align-items: center; gap: .75rem; }
+.brand { font-weight: 650; letter-spacing: .015em; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: #daebd8; color: #132f25; border-radius: 9px; font: 700 1.3rem Georgia, serif; }
+.heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 3.4rem 0 1.6rem; }
+h1, h2 { font: 500 2rem/1.05 Georgia, serif; margin: 0 0 .5rem; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); letter-spacing: -.055em; }
+p { margin: 0; color: var(--muted); }
+.registry, dialog { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.registry { box-shadow: 0 8px 25px #162e2310; }
+.toolbar { display: flex; gap: 1rem; align-items: end; padding: 1.25rem; }
+.field { display: grid; gap: .35rem; min-width: 0; }
+.search { flex: 1; }
+label { font-size: .85rem; font-weight: 650; }
+input, select, button { font: inherit; }
+input, select, button { min-height: 42px; padding: .52rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+input, select { width: 100%; }
+button { font-weight: 650; cursor: pointer; white-space: nowrap; }
+button:hover { background: #ecf3ec; }
+button:disabled { opacity: .55; cursor: wait; }
+.primary, .danger { color: #fff; padding-inline: 1rem; }
+.primary { background: var(--green); border-color: var(--green); }
+.primary:hover { background: #103d2d; }
+.danger { background: #9b302e; border-color: #9b302e; }
+.danger:hover { background: #782422; }
+.quiet { background: transparent; border-color: transparent; color: var(--green); }
+:focus-visible { outline: 3px solid #457c5c; outline-offset: 2px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+th, td { padding: .9rem 1.25rem; text-align: left; border-block-start: 1px solid var(--line); }
+th { background: #edf3ec; color: #364c40; font-size: .83rem; }
+tbody tr:hover { background: #f8faf7; }
+.student-name { font-weight: 650; }
+.actions { text-align: right; }
+.actions button + button { margin-left: .25rem; }
+.delete-link { color: #9b302e; }
+.empty { padding-block: 2rem; text-align: center; color: var(--muted); }
+.registry-footer { display: flex; align-items: center; justify-content: space-between; border-block-start: 1px solid var(--line); padding: .55rem 1.25rem; color: var(--muted); font-size: .88rem; }
+.feedback { margin: 0 1.25rem .85rem; padding: .65rem .85rem; border-radius: 8px; background: #e7f2e7; }
+.feedback.error { background: #fff0ee; color: #8a2824; }
+dialog { width: min(480px, calc(100% - 2rem)); padding: 1.5rem; color: var(--ink); }
+dialog::backdrop { background: #142e26a0; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-block: 1.2rem; }
+dialog .feedback { margin-inline: 0; }
+.dialog-actions { display: flex; justify-content: end; gap: .65rem; margin-top: 1.25rem; }
+@media (max-width: 620px) {
+  .heading { align-items: start; flex-direction: column; margin-top: 2rem; }
+  .toolbar { flex-wrap: wrap; gap: .65rem; }
+  .search { flex-basis: 100%; }
+  th, td { padding-inline: .85rem; }
+}
+
+[hidden] { display: none !important; }
+.main-nav { display: flex; flex-wrap: wrap; gap: .35rem; margin-left: auto; }
+.main-nav a { color: #e1eee4; padding: .4rem .7rem; text-decoration: none; border-radius: 6px; }
+.main-nav a:hover, .main-nav a[aria-current] { background: #daebd8; color: #132f25; }
+.section-nav { display: flex; gap: .3rem; padding: .9rem 1.25rem; }
+.section-nav button { border-color: transparent; }
+.section-nav button[aria-pressed="true"] { color: #fff; background: var(--green); }
+.students-picker { border: 1px solid var(--line); border-radius: 8px; }
+.students-picker > div { display: grid; max-height: 13rem; overflow: auto; gap: .25rem; }
+.students-picker label { display: flex; align-items: center; gap: .45rem; padding: .2rem; }
+.students-picker input { width: auto; min-height: auto; accent-color: var(--green); }
+@media (max-width: 620px) {
+  .masthead-inner { flex-wrap: wrap; padding-block: .75rem; }
+  .main-nav { width: 100%; margin-left: 0; }
+  .section-nav { flex-wrap: wrap; }
+}

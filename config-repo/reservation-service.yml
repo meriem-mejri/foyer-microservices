@@ -58,3 +58,7 @@ axon:
     general: jackson
     events: jackson
     messages: jackson
+  eventhandling:
+    processors:
+      reservations-mysql:
+        mode: tracking

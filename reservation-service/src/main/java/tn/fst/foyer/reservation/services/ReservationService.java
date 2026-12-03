@@ -1,15 +1,17 @@
 package tn.fst.foyer.reservation.services;
 
 import org.axonframework.commandhandling.gateway.CommandGateway;
+import org.axonframework.messaging.responsetypes.ResponseType;
+import org.axonframework.messaging.responsetypes.ResponseTypes;
+import org.axonframework.queryhandling.QueryGateway;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import tn.fst.foyer.reservation.clients.ReferencesReservation;
 import tn.fst.foyer.reservation.dto.ReservationRequest;
 import tn.fst.foyer.reservation.dto.ReservationResponse;
 import tn.fst.foyer.reservation.cqrs.CreerReservationCommand;
-import tn.fst.foyer.reservation.repositories.ReservationRepository;
+import tn.fst.foyer.reservation.cqrs.ReservationQueries;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,15 +22,15 @@ import java.util.concurrent.TimeoutException;
 
 @Service
 public class ReservationService {
-    private final ReservationRepository reservationRepository;
     private final ReferencesReservation referencesReservation;
     private final CommandGateway commandGateway;
+    private final QueryGateway queryGateway;
 
-    public ReservationService(ReservationRepository reservationRepository,
-                              ReferencesReservation referencesReservation, CommandGateway commandGateway) {
-        this.reservationRepository = reservationRepository;
+    public ReservationService(ReferencesReservation referencesReservation, CommandGateway commandGateway,
+                              QueryGateway queryGateway) {
         this.referencesReservation = referencesReservation;
         this.commandGateway = commandGateway;
+        this.queryGateway = queryGateway;
     }
 
     public UUID demanderCreation(ReservationRequest request) {
@@ -66,18 +68,30 @@ public class ReservationService {
     }
 
     public Optional<ReservationResponse> consulterProjection(UUID idAgregat) {
-        return reservationRepository.findByIdAgregat(idAgregat.toString()).map(ReservationResponse::from);
+        return lire(new ReservationQueries.ParAgregat(idAgregat),
+                ResponseTypes.optionalInstanceOf(ReservationResponse.class));
     }
 
-    @Transactional(readOnly = true)
     public ReservationResponse consulter(long id) {
-        return reservationRepository.findById(id)
-                .map(ReservationResponse::from)
+        return lire(new ReservationQueries.ParId(id), ResponseTypes.optionalInstanceOf(ReservationResponse.class))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Réservation introuvable"));
     }
 
-    @Transactional(readOnly = true)
     public List<ReservationResponse> lister() {
-        return reservationRepository.findAll().stream().map(ReservationResponse::from).toList();
+        return lire(new ReservationQueries.Toutes(), ResponseTypes.instanceOf(ReservationQueries.ResultatListe.class))
+                .reservations();
+    }
+
+    private <R> R lire(Object requete, ResponseType<R> type) {
+        try {
+            return queryGateway.query(requete, type).get(3, TimeUnit.SECONDS);
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Attente de la requête Axon interrompue", exception);
+        } catch (ExecutionException | TimeoutException exception) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Projection des réservations indisponible", exception);
+        }
     }
 }

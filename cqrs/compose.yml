@@ -1,0 +1,15 @@
+services:
+  axonserver:
+    image: axoniq/axonserver:2024.2.0
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+    ports:
+      - "127.0.0.1:8024:8024"
+      - "127.0.0.1:8124:8124"
+    volumes:
+      - axon-data:/axonserver/data
+      - axon-events:/axonserver/events
+
+volumes:
+  axon-data:
+  axon-events:

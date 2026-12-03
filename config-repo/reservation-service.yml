@@ -54,3 +54,7 @@ resilience4j:
 axon:
   axonserver:
     servers: "${AXON_SERVER_SERVERS:127.0.0.1:8124}"
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson

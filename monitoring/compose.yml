@@ -15,5 +15,10 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/etc/grafana/dashboards:ro
 
+  zipkin:
+    image: openzipkin/zipkin:3.5.0
+    ports:
+      - "127.0.0.1:9411:9411"
+
 volumes:
   grafana-data:

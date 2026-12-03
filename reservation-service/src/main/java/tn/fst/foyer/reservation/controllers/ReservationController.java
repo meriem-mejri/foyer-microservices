@@ -1,19 +1,22 @@
 package tn.fst.foyer.reservation.controllers;
 
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.fst.foyer.reservation.dto.ReservationRequest;
 import tn.fst.foyer.reservation.dto.ReservationResponse;
 import tn.fst.foyer.reservation.services.ReservationService;
 
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/reservations")
@@ -25,9 +28,26 @@ public class ReservationController {
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ReservationResponse creer(@Valid @RequestBody ReservationRequest request) {
-        return reservationService.creer(request);
+    public ResponseEntity<ReservationResponse> creer(@Valid @RequestBody ReservationRequest request) {
+        UUID idAgregat = reservationService.demanderCreation(request);
+        return reservationService.attendreProjection(idAgregat)
+                .map(reservation -> ResponseEntity.created(uriReservation(reservation.idReservation()))
+                        .body(reservation))
+                .orElseGet(() -> ResponseEntity.accepted()
+                        .location(ServletUriComponentsBuilder.fromCurrentRequestUri()
+                                .path("/projection/{idAgregat}").buildAndExpand(idAgregat).toUri())
+                        .build());
+    }
+
+    @GetMapping("/projection/{idAgregat}")
+    public ResponseEntity<ReservationResponse> consulterProjection(@PathVariable("idAgregat") UUID idAgregat) {
+        return reservationService.consulterProjection(idAgregat)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    private URI uriReservation(long id) {
+        return ServletUriComponentsBuilder.fromCurrentRequestUri().path("/{id}").buildAndExpand(id).toUri();
     }
 
     @GetMapping("/{id}")

@@ -50,3 +50,15 @@ resilience4j:
         base-config: verificationReferences
       hebergement-service:
         base-config: verificationReferences
+
+axon:
+  axonserver:
+    servers: "${AXON_SERVER_SERVERS:127.0.0.1:8124}"
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+  eventhandling:
+    processors:
+      reservations-mysql:
+        mode: tracking

@@ -11,12 +11,16 @@ import jakarta.persistence.JoinColumn;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 
 @Entity
 public class Reservation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idReservation;
+
+    @Column(unique = true, length = 36)
+    private String idAgregat;
 
     @Column(nullable = false)
     private long idChambre;
@@ -32,7 +36,8 @@ public class Reservation {
     protected Reservation() {
     }
 
-    public Reservation(long idChambre, int anneeUniversitaire, Set<Long> idsEtudiants) {
+    public Reservation(UUID idAgregat, long idChambre, int anneeUniversitaire, Set<Long> idsEtudiants) {
+        this.idAgregat = idAgregat.toString();
         this.idChambre = idChambre;
         this.anneeUniversitaire = anneeUniversitaire;
         this.idsEtudiants.addAll(idsEtudiants);

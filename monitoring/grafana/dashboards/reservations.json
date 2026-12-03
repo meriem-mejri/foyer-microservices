@@ -1,0 +1,26 @@
+{
+  "uid": "foyer-reservations",
+  "title": "Foyer - Réservations",
+  "schemaVersion": 39,
+  "time": { "from": "now-15m", "to": "now" },
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Requêtes réussies — GET /reservations",
+      "description": "Nombre cumulé de réponses HTTP 200 depuis le démarrage du service.",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "foyer-prometheus" },
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 10 },
+      "fieldConfig": { "defaults": { "min": 0, "decimals": 0 }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(http_server_requests_seconds_count{job=\"reservation-service\",method=\"GET\",uri=\"/reservations\",status=\"200\"})",
+          "legendFormat": "Réponses HTTP 200",
+          "range": true
+        }
+      ]
+    }
+  ]
+}

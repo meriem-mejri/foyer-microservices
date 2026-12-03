@@ -16,3 +16,37 @@ spring:
           default:
             connectTimeout: 2000
             readTimeout: 5000
+
+resilience4j:
+  retry:
+    instances:
+      lectureReferences:
+        # L'appel initial compte dans max-attempts.
+        max-attempts: 4
+        wait-duration: 500ms
+        retry-exceptions:
+          - feign.RetryableException
+          - feign.FeignException$ServiceUnavailable
+  ratelimiter:
+    instances:
+      reservations:
+        limit-for-period: 5
+        limit-refresh-period: 1s
+        timeout-duration: 0ms
+  circuitbreaker:
+    configs:
+      verificationReferences:
+        sliding-window-size: 4
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 50
+        slow-call-duration-threshold: 5s
+        slow-call-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 2
+        ignore-exceptions:
+          - feign.FeignException$NotFound
+    instances:
+      etudiant-service:
+        base-config: verificationReferences
+      hebergement-service:
+        base-config: verificationReferences

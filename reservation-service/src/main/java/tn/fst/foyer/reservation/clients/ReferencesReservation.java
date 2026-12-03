@@ -16,6 +16,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 import tn.fst.foyer.reservation.dto.ReservationRequest;
 
+import java.util.function.Function;
+import java.util.function.Supplier;
+
 @Component
 public class ReferencesReservation {
     private static final Logger LOGGER = LoggerFactory.getLogger(ReferencesReservation.class);
@@ -48,18 +51,26 @@ public class ReferencesReservation {
                     "Limite de réservations atteinte. Réessayez dans un instant.");
         }
 
-        verifierReference(() -> hebergementClient.verifierExistence(request.idChambre()),
-                "Chambre", request.idChambre(), hebergementBreaker);
+        verifierReference(() -> hebergementClient.lire(request.idChambre()),
+                HebergementClient.Reference::idChambre, "Chambre", request.idChambre(), hebergementBreaker);
         for (long idEtudiant : request.idsEtudiants()) {
-            verifierReference(() -> etudiantClient.verifierExistence(idEtudiant),
-                    "Étudiant", idEtudiant, etudiantBreaker);
+            verifierReference(() -> etudiantClient.lire(idEtudiant),
+                    EtudiantClient.Reference::idEtudiant, "Étudiant", idEtudiant, etudiantBreaker);
         }
     }
 
-    private void verifierReference(Runnable appel, String resource, long id, CircuitBreaker circuitBreaker) {
+    private <T> void verifierReference(Supplier<T> appel, Function<T, Long> identifiant,
+                                       String resource, long id, CircuitBreaker circuitBreaker) {
         String service = circuitBreaker.getName();
         try {
-            circuitBreaker.executeRunnable(() -> retry.executeRunnable(appel));
+            circuitBreaker.executeRunnable(() -> {
+                T reference = retry.executeSupplier(appel);
+                Long idRecu = reference == null ? null : identifiant.apply(reference);
+                if (idRecu == null || idRecu != id) {
+                    throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+                            "Identifiant incorrect dans la réponse de " + service);
+                }
+            });
         } catch (CallNotPermittedException exception) {
             throw fallback("Circuit ouvert pour " + service, exception);
         } catch (FeignException.NotFound exception) {

@@ -2,9 +2,11 @@ package tn.fst.foyer.hebergement.controllers;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -38,5 +40,15 @@ public class ChambreController {
     @GetMapping
     public List<ChambreResponse> lister() {
         return hebergementService.listerChambres();
+    }
+    @PutMapping("/{id}")
+    public ChambreResponse modifier(@PathVariable("id") long id, @Valid @RequestBody ChambreRequest request) {
+        return hebergementService.modifierChambre(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable("id") long id) {
+        hebergementService.supprimerChambre(id);
     }
 }

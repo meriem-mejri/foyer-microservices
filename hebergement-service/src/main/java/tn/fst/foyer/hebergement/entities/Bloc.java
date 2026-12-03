@@ -25,10 +25,15 @@ public class Bloc {
     }
 
     public Bloc(String nomBloc, Long capaciteBloc, Foyer foyer) {
+        modifier(nomBloc, capaciteBloc, foyer);
+    }
+
+    public void modifier(String nomBloc, Long capaciteBloc, Foyer foyer) {
         this.nomBloc = nomBloc;
         this.capaciteBloc = capaciteBloc;
         this.foyer = foyer;
     }
+
 
     public Long getIdBloc() {
         return idBloc;

@@ -1,5 +1,6 @@
 package tn.fst.foyer.hebergement.services;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,6 +48,27 @@ public class HebergementService {
         return foyerRepository.findAll().stream().map(HebergementService::toResponse).toList();
     }
 
+    @Transactional
+    public FoyerResponse modifierFoyer(long id, FoyerRequest request) {
+        Foyer foyer = trouverFoyer(id);
+        foyer.modifier(request.nomFoyer(), request.capaciteFoyer());
+        return toResponse(foyer);
+    }
+
+    @Transactional
+    public void supprimerFoyer(long id) {
+        Foyer foyer = trouverFoyer(id);
+        if (blocRepository.existsByFoyerIdFoyer(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce foyer contient encore des blocs");
+        }
+        try {
+            foyerRepository.delete(foyer);
+            foyerRepository.flush();
+        } catch (DataIntegrityViolationException exception) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce foyer contient encore des blocs", exception);
+        }
+    }
+
     private Foyer trouverFoyer(long id) {
         return foyerRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Foyer introuvable"));
@@ -71,6 +93,27 @@ public class HebergementService {
 
     public List<BlocResponse> listerBlocs() {
         return blocRepository.findAll().stream().map(HebergementService::toResponse).toList();
+    }
+
+    @Transactional
+    public BlocResponse modifierBloc(long id, BlocRequest request) {
+        Bloc bloc = trouverBloc(id);
+        bloc.modifier(request.nomBloc(), request.capaciteBloc(), trouverFoyer(request.idFoyer()));
+        return toResponse(bloc);
+    }
+
+    @Transactional
+    public void supprimerBloc(long id) {
+        Bloc bloc = trouverBloc(id);
+        if (chambreRepository.existsByBlocIdBloc(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce bloc contient encore des chambres");
+        }
+        try {
+            blocRepository.delete(bloc);
+            blocRepository.flush();
+        } catch (DataIntegrityViolationException exception) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ce bloc contient encore des chambres", exception);
+        }
     }
 
     private Bloc trouverBloc(long id) {
@@ -98,6 +141,19 @@ public class HebergementService {
 
     public List<ChambreResponse> listerChambres() {
         return chambreRepository.findAll().stream().map(HebergementService::toResponse).toList();
+    }
+
+    @Transactional
+    public ChambreResponse modifierChambre(long id, ChambreRequest request) {
+        Chambre chambre = trouverChambre(id);
+        chambre.modifier(request.numeroChambre(), request.typeChambre(), trouverBloc(request.idBloc()));
+        return toResponse(chambre);
+    }
+
+    @Transactional
+    public void supprimerChambre(long id) {
+        Chambre chambre = trouverChambre(id);
+        chambreRepository.delete(chambre);
     }
 
     private Chambre trouverChambre(long id) {

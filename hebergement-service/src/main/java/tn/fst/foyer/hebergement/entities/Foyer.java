@@ -18,9 +18,14 @@ public class Foyer {
     }
 
     public Foyer(String nomFoyer, Long capaciteFoyer) {
+        modifier(nomFoyer, capaciteFoyer);
+    }
+
+    public void modifier(String nomFoyer, Long capaciteFoyer) {
         this.nomFoyer = nomFoyer;
         this.capaciteFoyer = capaciteFoyer;
     }
+
 
     public Long getIdFoyer() {
         return idFoyer;

@@ -29,10 +29,15 @@ public class Chambre {
     }
 
     public Chambre(Long numeroChambre, TypeChambre typeChambre, Bloc bloc) {
+        modifier(numeroChambre, typeChambre, bloc);
+    }
+
+    public void modifier(Long numeroChambre, TypeChambre typeChambre, Bloc bloc) {
         this.numeroChambre = numeroChambre;
         this.typeChambre = typeChambre;
         this.bloc = bloc;
     }
+
 
     public Long getIdChambre() {
         return idChambre;

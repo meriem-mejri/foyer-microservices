@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réservations · Foyer universitaire</title>
+  <link rel="stylesheet" href="/interface/foyer.css">
+  <script type="module" src="/interface/reservations.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="container masthead-inner">
+    <span class="brand-mark" aria-hidden="true">F</span><span class="brand">Foyer universitaire</span>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="/interface/index.html">Étudiants</a>
+      <a href="/interface/hebergement.html">Hébergement</a>
+      <a href="/interface/reservations.html" aria-current="page">Réservations</a>
+    </nav>
+  </div></header>
+  <main class="container">
+    <section class="heading">
+      <div><h1>Réservations</h1><p>Attribuer une chambre à un ou plusieurs étudiants.</p></div>
+      <button id="create" class="primary" type="button" disabled>Créer une réservation</button>
+    </section>
+    <section class="registry" aria-label="Historique des réservations">
+      <div class="toolbar">
+        <div class="field search"><label for="search">Rechercher</label><input id="search" type="search" placeholder="Identifiant, chambre ou étudiant"></div>
+        <div class="field"><label for="year">Année universitaire</label><select id="year"><option value="">Toutes les années</option></select></div>
+      </div>
+      <p id="feedback" class="feedback" role="status" hidden></p>
+      <p id="pending" class="feedback" role="status" hidden></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Réservation</th><th scope="col">Chambre</th><th scope="col">Année</th><th scope="col">Étudiants</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <footer class="registry-footer"><span id="count" aria-live="polite"></span><button id="refresh" class="quiet" type="button">Actualiser</button></footer>
+    </section>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form id="reservation-form">
+        <h2 id="editor-title">Créer une réservation</h2>
+        <div class="form-grid">
+          <div class="field"><label for="room">Chambre</label><select id="room" required></select></div>
+          <div class="field"><label for="reservation-year">Année universitaire</label><input id="reservation-year" type="number" min="1900" max="9998" required></div>
+        </div>
+        <fieldset class="students-picker"><legend>Étudiants</legend><div id="student-picks"></div></fieldset>
+        <p id="form-error" class="feedback error" role="alert" hidden></p>
+        <div class="dialog-actions"><button id="cancel" type="button">Annuler</button><button class="primary" type="submit">Réserver</button></div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Étudiants · Foyer universitaire</title>
+  <link rel="stylesheet" href="/interface/foyer.css">
+  <script src="/interface/etudiants.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span class="brand">Foyer universitaire</span>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="/interface/index.html" aria-current="page">Étudiants</a>
+      <a href="/interface/hebergement.html">Hébergement</a>
+      <a href="/interface/reservations.html">Réservations</a>
+    </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="heading">
+      <div>
+        <h1>Étudiants</h1>
+        <p>Consulter et mettre à jour les dossiers du foyer.</p>
+      </div>
+      <button class="primary" id="create" disabled><span aria-hidden="true">＋</span> Ajouter un étudiant</button>
+    </section>
+
+    <section class="registry" aria-label="Répertoire des étudiants">
+      <div class="toolbar">
+        <div class="field search"><label for="search">Rechercher</label>
+          <input id="search" type="search" placeholder="Nom, prénom ou CIN">
+        </div>
+        <div class="field"><label for="year">Année de naissance</label>
+          <select id="year"><option value="">Toutes les années</option></select>
+        </div>
+        <button id="reset" class="quiet" type="button">Réinitialiser</button>
+      </div>
+      <p id="feedback" role="status" class="feedback" hidden></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th scope="col">Étudiant</th><th scope="col">CIN</th>
+            <th scope="col">Date de naissance</th><th scope="col" class="actions">Actions</th>
+          </tr></thead>
+          <tbody id="students"></tbody>
+        </table>
+      </div>
+      <footer class="registry-footer">
+        <span id="count" aria-live="polite"></span>
+        <button class="quiet" id="refresh" type="button">Actualiser</button>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="student-form">
+      <h2 id="editor-title"></h2>
+      <div class="form-grid">
+        <div class="field"><label for="nom">Nom</label><input id="nom" required></div>
+        <div class="field"><label for="prenom">Prénom</label><input id="prenom" required></div>
+        <div class="field"><label for="cin">CIN</label><input id="cin" inputmode="numeric" pattern="[0-9]+" required></div>
+        <div class="field"><label for="naissance">Date de naissance</label><input id="naissance" type="date" required></div>
+      </div>
+      <p class="feedback error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button id="cancel-edit" type="button">Annuler</button><button class="primary" type="submit">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmation" aria-labelledby="delete-title">
+    <form id="delete-form">
+      <h2 id="delete-title">Supprimer cet étudiant ?</h2>
+      <p id="delete-name"></p>
+      <p class="feedback error" id="delete-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button id="cancel-delete" type="button">Annuler</button><button class="danger" type="submit">Supprimer</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

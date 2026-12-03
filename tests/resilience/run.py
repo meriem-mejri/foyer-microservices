@@ -27,9 +27,21 @@ def request(url, payload=None):
     req = Request(url, data, {"Content-Type": "application/json"})
     try:
         with urlopen(req, timeout=30) as response:
-            return response.status, json.load(response), response.headers.get("Location")
+            return read_response(response)
     except HTTPError as error:
-        return error.code, json.load(error), None
+        with error:
+            return read_response(error)
+
+
+def read_response(response):
+    body = response.read()
+    if not body.strip():
+        return response.status, None, response.headers.get("Location")
+    try:
+        payload = json.loads(body)
+    except ValueError as error:
+        raise ValueError(f"HTTP {response.status} : réponse non JSON sur {response.url}") from error
+    return response.status, payload, response.headers.get("Location")
 
 
 def wait_for(check, seconds=100):
@@ -163,18 +175,14 @@ def verify_database(url):
     if write_status == 503:
         if recovered != before:
             return False, "POST 503 pendant la panne, mais la liste a changé après la reprise."
-        retry_status, reservation, _ = request(url, BODY)
-        if retry_status != 201:
+        retry_status, reservation, retry_location = request(url, BODY)
+        if retry_status == 202 and retry_location:
+            reservation = wait_for_projection(url, retry_location)
+        elif retry_status != 201:
             return False, f"Nouveau POST après rétablissement : HTTP {retry_status}."
-        detail = "POST 503 pendant la panne · nouveau POST 201 après rétablissement"
+        detail = f"POST 503 pendant la panne · nouveau POST {retry_status} après rétablissement"
     elif write_status == 202 and location:
-        aggregate = UUID(location.rsplit("/", 1)[-1])
-
-        def projected():
-            status, payload, _ = request(f"{url}/projection/{aggregate}")
-            return payload if status == 200 else None
-
-        reservation = wait_for(projected)
+        reservation = wait_for_projection(url, location)
         detail = "POST 202 pendant la panne · événement projeté après rétablissement"
     else:
         return False, f"Pendant la panne : POST {write_status}, attendu 503 ou 202 avec suivi."
@@ -184,6 +192,16 @@ def verify_database(url):
     matching = sum(row["idReservation"] == identifier for row in after)
     return matching == 1 and len(after) == len(before) + 1, (
         f"GET 503 puis 200 · {detail} · réservation {identifier} projetée une fois")
+
+
+def wait_for_projection(url, location):
+    aggregate = UUID(location.rsplit("/", 1)[-1])
+
+    def projected():
+        status, payload, _ = request(f"{url}/projection/{aggregate}")
+        return payload if status == 200 else None
+
+    return wait_for(projected)
 
 
 def save_report(rows):

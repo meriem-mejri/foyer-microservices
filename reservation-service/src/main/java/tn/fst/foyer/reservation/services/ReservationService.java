@@ -53,7 +53,16 @@ public class ReservationService {
     public Optional<ReservationResponse> attendreProjection(UUID idAgregat) {
         long limite = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
         do {
-            Optional<ReservationResponse> reservation = consulterProjection(idAgregat);
+            Optional<ReservationResponse> reservation;
+            try {
+                reservation = consulterProjection(idAgregat);
+            } catch (ResponseStatusException exception) {
+                // Axon a confirmé la commande : laisser le client suivre la projection.
+                if (exception.getStatusCode() == HttpStatus.SERVICE_UNAVAILABLE) {
+                    return Optional.empty();
+                }
+                throw exception;
+            }
             if (reservation.isPresent()) {
                 return reservation;
             }

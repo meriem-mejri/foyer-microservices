@@ -7,5 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 @FeignClient(name = "etudiant-service")
 public interface EtudiantClient {
     @GetMapping("/etudiants/{id}")
-    void verifierExistence(@PathVariable("id") long id);
+    Reference lire(@PathVariable("id") long id);
+
+    record Reference(Long idEtudiant) {
+    }
 }

@@ -9,6 +9,6 @@ public interface EtudiantClient {
     @GetMapping("/etudiants/{id}")
     Reference lire(@PathVariable("id") long id);
 
-    record Reference(Long idEtudiant) {
+    record Reference(long idEtudiant) {
     }
 }

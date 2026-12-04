@@ -28,13 +28,13 @@
         <button type="button" data-section="chambres" aria-pressed="false">Chambres</button>
       </div>
       <div id="filters" class="toolbar" hidden></div>
-      <p id="feedback" class="feedback" role="status" hidden></p>
-      <div class="table-wrap"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+      <output id="feedback" class="feedback" hidden></output>
+      <div class="table-wrap"><table><thead id="columns"><tr><th scope="col">Foyer</th><th scope="col">Capacité</th><th scope="col" class="actions">Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
       <footer class="registry-footer"><span id="count" aria-live="polite"></span><button id="refresh" class="quiet" type="button">Actualiser</button></footer>
     </section>
     <dialog id="editor" aria-labelledby="editor-title">
       <form id="edit-form">
-        <h2 id="editor-title"></h2>
+        <h2 id="editor-title">Ajouter un foyer</h2>
         <div id="fields" class="form-grid"></div>
         <p id="edit-error" class="feedback error" role="alert" hidden></p>
         <div class="dialog-actions"><button id="cancel-edit" type="button">Annuler</button><button class="primary" type="submit">Enregistrer</button></div>

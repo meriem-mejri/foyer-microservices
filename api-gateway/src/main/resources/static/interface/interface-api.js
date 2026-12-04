@@ -1,7 +1,7 @@
 export const element = (id) => document.getElementById(id);
 
-export async function request(path, method = "GET", payload) {
-  const options = { method };
+export async function request(path, method, payload) {
+  const options = { method: method ?? "GET" };
   if (payload !== undefined) {
     options.headers = { "Content-Type": "application/json" };
     options.body = JSON.stringify(payload);

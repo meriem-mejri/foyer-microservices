@@ -14,8 +14,8 @@ let editing = null;
 let deleting = null;
 let loaded = false;
 
-async function api(path, method = "GET", payload) {
-  const options = { method };
+async function api(path, method, payload) {
+  const options = { method: method ?? "GET" };
   if (payload !== undefined) {
     options.headers = { "Content-Type": "application/json" };
     options.body = JSON.stringify(payload);
@@ -92,7 +92,7 @@ function action(label, name, callback) {
 function updateYears() {
   const select = element("year");
   const selected = select.value;
-  const years = [...new Set(students.map((student) => student.dateNaissance.slice(0, 4)))].sort().reverse();
+  const years = [...new Set(students.map((student) => student.dateNaissance.slice(0, 4)))].sort((a, b) => Number(b) - Number(a));
   select.replaceChildren(new Option("Toutes les années", ""), ...years.map((year) => new Option(year, year)));
   if (years.includes(selected)) select.value = selected;
 }
@@ -185,4 +185,4 @@ element("reset").addEventListener("click", () => {
   element("year").value = "";
   render();
 });
-refresh();
+await refresh();

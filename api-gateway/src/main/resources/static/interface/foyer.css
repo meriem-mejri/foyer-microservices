@@ -26,8 +26,7 @@ p { margin: 0; color: var(--muted); }
 .field { display: grid; gap: .35rem; min-width: 0; }
 .search { flex: 1; }
 label { font-size: .85rem; font-weight: 650; }
-input, select, button { font: inherit; }
-input, select, button { min-height: 42px; padding: .52rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+input, select, button { font: inherit; min-height: 42px; padding: .52rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
 input, select { width: 100%; }
 button { font-weight: 650; cursor: pointer; white-space: nowrap; }
 button:hover { background: #ecf3ec; }
@@ -50,7 +49,7 @@ tbody tr:hover { background: #f8faf7; }
 .delete-link { color: #9b302e; }
 .empty { padding-block: 2rem; text-align: center; color: var(--muted); }
 .registry-footer { display: flex; align-items: center; justify-content: space-between; border-block-start: 1px solid var(--line); padding: .55rem 1.25rem; color: var(--muted); font-size: .88rem; }
-.feedback { margin: 0 1.25rem .85rem; padding: .65rem .85rem; border-radius: 8px; background: #e7f2e7; }
+.feedback { display: block; margin: 0 1.25rem .85rem; padding: .65rem .85rem; border-radius: 8px; background: #e7f2e7; }
 .feedback.error { background: #fff0ee; color: #8a2824; }
 dialog { width: min(480px, calc(100% - 2rem)); padding: 1.5rem; color: var(--ink); }
 dialog::backdrop { background: #142e26a0; }

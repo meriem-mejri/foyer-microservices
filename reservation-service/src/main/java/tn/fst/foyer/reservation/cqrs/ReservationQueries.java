@@ -15,7 +15,8 @@ public final class ReservationQueries {
     public record ParAgregat(UUID idAgregat) {
     }
 
-    public record Toutes() {
+    public enum Toutes {
+        INSTANCE
     }
 
     public record ResultatListe(List<ReservationResponse> reservations) {

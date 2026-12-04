@@ -202,4 +202,4 @@ element("refresh").addEventListener("click", () => refresh());
 element("cancel-edit").addEventListener("click", () => editor.close());
 element("cancel-delete").addEventListener("click", () => confirmation.close());
 render();
-refresh();
+await refresh();

@@ -87,7 +87,7 @@ public class ReservationService {
     }
 
     public List<ReservationResponse> lister() {
-        return lire(new ReservationQueries.Toutes(), ResponseTypes.instanceOf(ReservationQueries.ResultatListe.class))
+        return lire(ReservationQueries.Toutes.INSTANCE, ResponseTypes.instanceOf(ReservationQueries.ResultatListe.class))
                 .reservations();
     }
 

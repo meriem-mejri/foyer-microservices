@@ -9,6 +9,6 @@ public interface HebergementClient {
     @GetMapping("/chambres/{id}")
     Reference lire(@PathVariable("id") long id);
 
-    record Reference(Long idChambre) {
+    record Reference(long idChambre) {
     }
 }

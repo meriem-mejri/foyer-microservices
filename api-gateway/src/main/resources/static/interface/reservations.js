@@ -137,4 +137,4 @@ element("refresh").addEventListener("click", () => refresh());
 element("search").addEventListener("input", render);
 element("year").addEventListener("change", render);
 render();
-refresh();
+await refresh();

@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 import tn.fst.foyer.reservation.dto.ReservationRequest;
 
-import java.util.function.Function;
+import java.util.function.ToLongFunction;
 import java.util.function.Supplier;
 
 @Component
@@ -59,14 +59,13 @@ public class ReferencesReservation {
         }
     }
 
-    private <T> void verifierReference(Supplier<T> appel, Function<T, Long> identifiant,
+    private <T> void verifierReference(Supplier<T> appel, ToLongFunction<T> identifiant,
                                        String resource, long id, CircuitBreaker circuitBreaker) {
         String service = circuitBreaker.getName();
         try {
             circuitBreaker.executeRunnable(() -> {
                 T reference = retry.executeSupplier(appel);
-                Long idRecu = reference == null ? null : identifiant.apply(reference);
-                if (idRecu == null || idRecu != id) {
+                if (reference == null || identifiant.applyAsLong(reference) != id) {
                     throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
                             "Identifiant incorrect dans la réponse de " + service);
                 }
